@@ -71,11 +71,15 @@ def computer_move(p_fields, c_fields) -> int:
     exit(1)
 
 
-def won() -> bool:
+def won(fields) -> bool:
+    strikes = [7, 56, 448, 73, 146, 292, 273, 84]  
+    for strike in strikes:
+        if (strike & fields) == strike:
+            return True
     return False
 
-def over() -> bool:
-    return False
+def over(p_fields, c_fields) -> bool:
+    return p_fields | c_fields == 511
 
 def main():
     player_fields = 0
@@ -87,17 +91,17 @@ def main():
     while True:
         player_fields = players_move(player_fields, computer_fields)
         print_board(player_fields, computer_fields)
-        if won():
+        if won(player_fields):
             print_win_msg()
             exit(0)
-        if over():
+        if over(player_fields, computer_fields):
             print_draw_msg()
             exit(0)
 
         computer_fields = computer_move(player_fields, computer_fields)
         print("I made my move:")
         print_board(player_fields, computer_fields)
-        if won():
+        if won(computer_fields):
             print_loose_msg()
             exit(0)
 
