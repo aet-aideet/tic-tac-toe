@@ -63,8 +63,13 @@ def players_move(p_fields, c_fields) -> int:
 
 
 
-def computer_move():
-    print("")
+def computer_move(p_fields, c_fields) -> int:
+    for f in range(8):
+        field_nr = 1 << f
+        if get_field(p_fields, c_fields, field_nr) == " ":
+            return c_fields + field_nr
+    exit(1)
+
 
 def won() -> bool:
     return False
@@ -89,7 +94,7 @@ def main():
             print_draw_msg()
             exit(0)
 
-        computer_move()
+        computer_fields = computer_move(player_fields, computer_fields)
         print("I made my move:")
         print_board(player_fields, computer_fields)
         if won():
