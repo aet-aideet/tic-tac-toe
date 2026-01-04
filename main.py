@@ -22,14 +22,21 @@ def print_loose_msg():
 def print_draw_msg():
     print("The game is drawn...")
 
-def print_board():
-    print(" X | O |")
-    print("---+---+---")
-    print(" O | X | O")
-    print("---+---+---")
-    print("   | O | X")
+def get_field(p_fields, c_fields, field_nr) -> str:
+    if (p_fields & field_nr) > 0:
+        return "X"
+    elif (c_fields & field_nr) > 0:
+        return "O"
+    return " "
 
-def players_move():
+def print_board(p_fields, c_fields):
+    print(" " + get_field(p_fields, c_fields, 1) + " | " + get_field(p_fields, c_fields, 2) + " | " + get_field(p_fields, c_fields, 4))
+    print("---+---+---")
+    print(" " + get_field(p_fields, c_fields, 8) + " | " + get_field(p_fields, c_fields, 16) + " | " + get_field(p_fields, c_fields, 32))
+    print("---+---+---")
+    print(" " + get_field(p_fields, c_fields, 64) + " | " + get_field(p_fields, c_fields, 128) + " | " + get_field(p_fields, c_fields, 256))
+
+def players_move(p_fields, c_fields) -> int:
     while True:
         print("")
         p_in = input("""your turn ('h' for help):""")
@@ -42,12 +49,19 @@ def players_move():
             continue
 
         try:
-            field = int(p_in)
-            if field < 1 or field > 9:
+            field_nr = int(p_in)
+            if field_nr < 1 or field_nr > 9:
                 raise ValueError
-            break
+            field_nr = 1 << (field_nr - 1)
+            if not get_field(p_fields, c_fields, field_nr) == " ":
+                print("Please choose an empty field!")
+                continue
+            return p_fields + field_nr
         except ValueError:
             print("Please enter a valid field number!")
+
+
+
 
 def computer_move():
     print("")
@@ -59,12 +73,15 @@ def over() -> bool:
     return False
 
 def main():
+    player_fields = 0
+    computer_fields = 0
+
     print_welcome_msg()
-    print_board()
+    print_board(player_fields, computer_fields)
 
     while True:
-        players_move()
-        print_board()
+        player_fields = players_move(player_fields, computer_fields)
+        print_board(player_fields, computer_fields)
         if won():
             print_win_msg()
             exit(0)
@@ -74,7 +91,7 @@ def main():
 
         computer_move()
         print("I made my move:")
-        print_board()
+        print_board(player_fields, computer_fields)
         if won():
             print_loose_msg()
             exit(0)
