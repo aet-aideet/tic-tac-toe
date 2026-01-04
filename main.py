@@ -20,7 +20,7 @@ def print_loose_msg():
     print("You lost the game, what a shame!")
 
 def print_draw_msg():
-    print("The game is drawn...")
+    print("It's a draw...")
 
 def get_field(p_fields, c_fields, field_nr) -> str:
     if (p_fields & field_nr) > 0:
