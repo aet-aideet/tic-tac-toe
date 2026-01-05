@@ -2,10 +2,10 @@ import random
 
 def print_welcome_msg():
     print("Welcome to the finest Tic-Tac-Toe game!")
-    print("")
+    print()
 
 def print_help():
-    print("")
+    print()
     print("Enter the number of the field you want to set:")
     print(" 1 | 2 | 3")
     print("---+---+---")
@@ -61,8 +61,8 @@ def over(p_fields, c_fields) -> bool:
 
 def players_move(p_fields, c_fields) -> int:
     while True:
-        print("")
-        p_in = input("""your turn ('h' for help):""")
+        print()
+        p_in = input("""Make your turn ('h' for help):""")
         if p_in == 'q':
             print("Bye, bye you little chicken")
             exit(0)
@@ -125,6 +125,7 @@ def select_computers_strenght() -> int:
             if strength < 0 or strength > 3:
                 raise ValueError
             print(strength_messages[strength])
+            print()
             return strength
         except ValueError:
             print("Please enter a valid strength!")
@@ -149,6 +150,7 @@ def main():
             exit(0)
 
         computer_fields = computer_move(player_fields, computer_fields, strength)
+        print()
         print("I made my move:")
         print_board(player_fields, computer_fields)
         if won(computer_fields):
